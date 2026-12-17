@@ -1,0 +1,163 @@
+
+       MAQUINA AUTOMATICA DE BEBIDAS
+          INGENIERIA ELECTRONICA
+                  TESVG
+                   2026
+
+
+1. DESCRIPCION DEL PROYECTO
+
+El proyecto consiste en el desarrollo de una máquina automática dispensadora de bebidas, controlada mediante un microcontrolador PIC18F4550.
+
+El sistema permite seleccionar diferentes tamaños de vaso y combinar hasta tres sabores, distribuyendo proporcionalmente la cantidad de líquido de acuerdo con las opciones seleccionadas por el usuario.
+
+Para su desarrollo se aplicaron conocimientos de programación, electrónica digital, electrónica de potencia, cálculo diferencial e integral, diseño de circuitos impresos y modelado 3D.
+
+2. COMPONENTES PRINCIPALES
+
+- Microcontrolador PIC18F4550.
+- Cristal de 16 MHz.
+- Pantalla LCD de 16x2 caracteres.
+- Siete botones de selección y confirmación.
+- Tres bombas de agua R385 de 12 V.
+- Tres electroválvulas de 12 V.
+- Transistores MOSFET IRLZ44N.
+- Sensor de flujo ZJ-S401.
+- Sensor infrarrojo para detección del vaso.
+- Sensor de color TCS34725.
+- Módulo Bluetooth HC-05.
+- Convertidor reductor de voltaje de 12 V a 5 V.
+- Tarjeta PCB diseñada específicamente para el proyecto.
+
+3. FUNCIONAMIENTO DEL SISTEMA
+
+Al encender la máquina, la pantalla LCD muestra el menú principal, en el cual el usuario puede seleccionar uno de los siguientes tamaños:
+
+- Chico: 250 ml.
+- Mediano: 350 ml.
+- Grande: 500 ml.
+
+Posteriormente, el usuario selecciona uno, dos o tres sabores y presiona el botón de confirmación.
+
+El sistema está diseñado para distribuir equitativamente el volumen total entre los sabores seleccionados.
+
+Las bombas y electroválvulas son controladas mediante transistores MOSFET, permitiendo que el microcontrolador controle dispositivos de mayor potencia.
+
+El diseño contempla la medición del volumen mediante los pulsos generados por el sensor de flujo. También se dispone de una modalidad de prueba basada en tiempos de funcionamiento de las bombas, sin utilizar sensores.
+
+Una vez finalizado el dispensado, las bombas se desactivan y el sistema regresa al menú principal.
+
+4. FUNDAMENTO MATEMATICO
+
+El funcionamiento del sistema se fundamenta en el cálculo del caudal volumétrico:
+
+Q = V / t
+
+Donde:
+
+Q = Caudal volumétrico.
+V = Volumen del líquido.
+t = Tiempo de dispensado.
+
+También se utilizan derivadas e integrales para representar el comportamiento del flujo y determinar el volumen acumulado.
+
+La explicación completa, las ecuaciones y los ejemplos se encuentran en el documento Word denominado "Flujo_de_agua.docx".
+
+Las ecuaciones de dicho documento son editables y pueden modificarse para incorporar los resultados experimentales obtenidos durante la calibración.
+
+5. SOFTWARE UTILIZADO
+
+- MPLAB X IDE: desarrollo del programa.
+- Compilador XC8: compilación del código en lenguaje C.
+- PICkit 3: programación del microcontrolador.
+- KiCad: diseño del circuito esquemático y PCB.
+- SolidWorks: diseño de componentes mecánicos.
+- GitHub: almacenamiento y control de versiones del proyecto.
+- Microsoft Word: elaboración de documentación técnica.
+
+6. DESCARGA DEL PROYECTO
+
+Para descargar los archivos desde GitHub:
+
+1. Ingresar al repositorio:
+
+https://github.com/litzisotelo5-dotcom/maquina
+
+2. Seleccionar el botón verde denominado "Code".
+
+3. Seleccionar la opción "Download ZIP".
+
+4. Esperar a que finalice la descarga.
+
+5. Extraer el contenido del archivo comprimido en una carpeta de la computadora.
+
+También es posible descargar individualmente los documentos seleccionando el archivo correspondiente dentro del repositorio y utilizando la opción de descarga.
+
+7. APERTURA Y COMPILACION DEL PROGRAMA
+
+1. Instalar MPLAB X IDE.
+2. Instalar el compilador XC8.
+3. Abrir MPLAB X IDE.
+4. Seleccionar File > Open Project.
+5. Buscar la carpeta del proyecto con extensión .X.
+6. Verificar que el microcontrolador seleccionado sea el PIC18F4550.
+7. Verificar la configuración del cristal de 16 MHz.
+8. Seleccionar el compilador XC8.
+9. Presionar Clean and Build Project.
+10. Comprobar que aparezca el mensaje BUILD SUCCESSFUL.
+
+8. PROGRAMACION DEL MICROCONTROLADOR
+
+Para cargar el programa al PIC18F4550 se utiliza el programador PICkit 3.
+
+Las conexiones necesarias son:
+
+- MCLR/VPP.
+- VDD.
+- GND.
+- PGD.
+- PGC.
+
+Una vez conectado el programador, seleccionar la herramienta correspondiente en MPLAB X IDE y utilizar la opción de programación del dispositivo.
+
+9. DOCUMENTACION DEL PROYECTO
+
+La documentación contempla los siguientes elementos:
+
+- Código fuente del microcontrolador.
+- Librerías desarrolladas para el sistema.
+- Diagrama esquemático.
+- Diseño de la tarjeta PCB.
+- Diseños mecánicos y modelos 3D.
+- Fundamento matemático del flujo de agua.
+- Evidencias de construcción y funcionamiento.
+- Programas de diagnóstico y pruebas individuales.
+
+La disponibilidad de cada archivo dependerá de la versión publicada en el repositorio.
+
+10. PRECAUCIONES Y RECOMENDACIONES
+
+- Verificar la polaridad de la alimentación.
+- Comprobar los 5 V antes de instalar el microcontrolador.
+- No alimentar directamente el PIC18F4550 con 12 V.
+- Verificar las conexiones de bombas y electroválvulas.
+- No activar las bombas sin líquido o con la salida bloqueada.
+- Evitar el contacto del líquido con los componentes electrónicos.
+- Calibrar el sensor de flujo antes de utilizarlo para mediciones definitivas.
+- Realizar pruebas individuales antes de integrar todos los componentes.
+- Utilizar materiales adecuados para contacto con alimentos si se pretende consumir las bebidas.
+
+11. CONCLUSION
+
+El desarrollo de la máquina automática de bebidas permite integrar conocimientos matemáticos, electrónicos, mecánicos y de programación en un sistema de automatización.
+
+El proyecto demuestra la aplicación de los microcontroladores en el control de dispositivos eléctricos, el procesamiento de señales y la automatización de procesos de dispensado de líquidos.
+
+Su diseño permite realizar futuras modificaciones, incorporar nuevas funciones y mejorar la precisión del sistema mediante pruebas y calibraciones experimentales.
+
+
+       TECNOLOGICO DE ESTUDIOS SUPERIORES
+                DE VILLA GUERRERO
+
+             INGENIERIA ELECTRONICA
+                      2026
